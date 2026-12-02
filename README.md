@@ -24,7 +24,7 @@ out/
 └── exports/             scaffoldkit-input.json
 ```
 
-Under the hood, a CLI (JSON, markdown or plain text in) and an HTTP service drive the same core: an external planner ruleset, JSON schema validation, and four planning profiles (startup, product, enterprise, platform). See [docs/architecture.md](docs/architecture.md).
+A CLI and an HTTP service drive the same core; see [docs/architecture.md](docs/architecture.md).
 
 ## Key Features
 
