@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- README overview now opens with the problem and the intended users, and shows the files a minimal run writes.
+
 ## [0.6.1] - 2026-11-17
 
 ### Security
