@@ -7,7 +7,24 @@ Planning bootstrap for AI agents: turns rough project requirements into a first 
 
 ## Overview
 
-Rough planning input enters through a CLI (JSON, markdown, or plain text) or an HTTP service (a JSON planning-input object, optionally with text attachments that are added to the summary); both drive the same planning core: an external planner ruleset, JSON schema validation, and profile-aware planning modes for startup, product, enterprise, and platform work. The output is a structured planning package (project charter, architecture overview with scored options, an initial ADR candidate, a task backlog, and a delivery plan) plus a `.ai/` context export for downstream coding agents and a `scaffoldkit`-compatible export. [project-forge](https://github.com/LanNguyenSi/project-forge) uses `agent-planforge` as its planning backbone, calling the HTTP API and surfacing the results in an interactive preview before any code is generated. The goal is not perfect planning, but a repeatable and reviewable starting point.
+A new project usually starts as a few lines of rough requirements, and the first architecture, decisions and backlog get improvised from them. `agent-planforge` is for people and coding agents who need that first step to be repeatable and reviewable: the rules live in a config file you can read and override, and the result is plain files you can diff, edit and commit. It applies a ruleset instead of calling a language model, so the result is a starting point to refine, not a perfect plan.
+
+You give it a project name, a summary, target users, core features and constraints. You get back a project charter, an architecture overview with scored options, ADR candidates, a task backlog and a delivery plan, plus a `.ai/` folder that coding agents read as context and an export that [scaffoldkit](https://github.com/LanNguyenSi/scaffoldkit) can turn into a repository skeleton. [project-forge](https://github.com/LanNguyenSi/project-forge) uses `agent-planforge` as its planning backbone through the HTTP API.
+
+For example, the small `examples/minimal-input.json` (a project called "Ops Console" with one feature, "dashboard") produces this tree:
+
+```
+out/
+├── AGENTS.md  CLAUDE.md  PROJECT.md  planforge-index.json
+├── .ai/                 AGENTS.md  ARCHITECTURE.md  DECISIONS.md  TASKS.md
+├── .planforge/docs/     project-charter.md  architecture-overview.md  delivery-plan.md  ...
+├── adrs/                001-initial-architecture-shape.md  002-primary-data-store.md
+├── tasks/               001-...  to  004-add-integration-and-error-handling-coverage.md
+├── planning/            plan-output.json  structured-input.json  ...
+└── exports/             scaffoldkit-input.json
+```
+
+A CLI and an HTTP service drive the same core; see [docs/architecture.md](docs/architecture.md).
 
 ## Key Features
 
