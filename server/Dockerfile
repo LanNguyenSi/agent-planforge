@@ -45,9 +45,10 @@ RUN cd server && npm run build
 # and the venv's python3 binary would fail at runtime with
 # `cannot open shared object file: libpython3.12.so.1.0`.
 FROM python:3.11-slim AS scaffoldkit
-# Pinned to https://github.com/LanNguyenSi/scaffoldkit @ f951fc7 (v0.4.3, 2026-10).
+# Pinned to https://github.com/LanNguyenSi/scaffoldkit @ 69bb485 (after v0.4.3).
 # Update this when bumping scaffoldkit; image build will pull a fresh
-# clone and rebuild the venv. Bump 6c3fa65..f951fc7 is the v0.4.3 release
+# clone and rebuild the venv. Bump f951fc7..69bb485 changes only docs and
+# scaffoldkit's own CI workflows. Bump 6c3fa65..f951fc7 is the v0.4.3 release
 # commit (CHANGELOG and pyproject version only); no blueprint, schema or CLI
 # change. Bump 264ac41..6c3fa65 changes only scaffoldkit's
 # own CI workflow-guard workflow; no blueprint, schema or CLI change.
@@ -57,7 +58,7 @@ FROM python:3.11-slim AS scaffoldkit
 # TypeScript stack hint (not only the service stack). It changes no
 # blueprint template, planforge input schema field or from-planforge CLI
 # argument.
-ARG SCAFFOLDKIT_REF=f951fc702e8393543f4dc08f65ddb0dcf7ce126f
+ARG SCAFFOLDKIT_REF=69bb48530c525b821f3a6a265c2f5797d9e7b84a
 
 RUN apt-get update \
  && apt-get install --no-install-recommends -y git ca-certificates \

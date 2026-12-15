@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - README overview now opens with the problem and the intended users, and shows the files a minimal run writes.
+- Server image pins scaffoldkit at 69bb485 (was f951fc7). The step changes only scaffoldkit's docs and CI workflows; the reported version stays 0.4.3.
 
 ## [0.6.1] - 2026-11-17
 
