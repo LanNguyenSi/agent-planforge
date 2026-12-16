@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - README overview now opens with the problem and the intended users, and shows the files a minimal run writes.
 - Server image pins scaffoldkit at 69bb485 (was f951fc7). The step changes only scaffoldkit's docs and CI workflows; the reported version stays 0.4.3.
 
+### Security
+
+- **semver 7.8.6 in the lockfile.** Lockfile-only update of 1 vulnerable record for GHSA-rfgr-cjwv-66j6 (moderate; quadratic CPU use when parsing a crafted version range). No source or dependency-range changes.
+
 ## [0.6.1] - 2026-11-17
 
 ### Security
